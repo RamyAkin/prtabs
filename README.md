@@ -4,7 +4,7 @@
 
 Keep tabs on the pull requests you've opened against other people's projects. Once a day, prtabs checks them on GitHub and tells you which ones are waiting on you.
 
-![The prtabs report: three PRs that need you, one with maintainers, and the record of merged and closed PRs](docs/report.png)
+![gh prtabs --demo in a terminal: three PRs that need you, one with maintainers](docs/demo.gif)
 
 If you contribute to open source, your PRs sit in a dozen repos with a dozen maintainers. A reviewer asks a question on Tuesday, main moves on Thursday and your branch now conflicts, and you find out two weeks later. prtabs reads every PR you've authored and flags the ones where the next move is yours:
 
@@ -27,27 +27,37 @@ prtabs only reads. It never comments, pushes or changes anything on GitHub.
 
 ## Try it
 
+With the GitHub CLI:
+
 ```bash
-git clone https://github.com/RamyAkin/prtabs.git
+gh extension install RamyAkin/gh-prtabs
 ```
 
 ```bash
-cd prtabs && python3 prtabs.py --demo
+gh prtabs --demo
 ```
 
-`--demo` uses made-up PRs, so you can see the output before signing in to anything. Drop it to see your own:
+`--demo` uses made-up PRs, so you can see the output before signing in to anything. Drop it to see your own, or write the report page:
 
 ```bash
-python3 prtabs.py
+gh prtabs
 ```
 
 ```bash
-python3 prtabs.py --html report.html && open report.html
+gh prtabs --html report.html && open report.html
+```
+
+`gh prtabs install --at 09:00` sets up the daily check described below.
+
+Or from a clone, with `python3 prtabs.py` in place of `gh prtabs`:
+
+```bash
+git clone https://github.com/RamyAkin/prtabs.git && cd prtabs && python3 prtabs.py --demo
 ```
 
 | Command | What you get |
 |---|---|
-| `python3 prtabs.py` | What needs you and what is waiting, in the terminal |
+| `gh prtabs` | What needs you and what is waiting, in the terminal |
 | `--html FILE` | The report page: one file, no network requests, works on a phone |
 | `--table` | Every PR as a Markdown table |
 | `--json` | Every PR as JSON |
@@ -61,15 +71,21 @@ python3 prtabs.py --html report.html && open report.html
 ./install.sh --at 09:00
 ```
 
+(Or `gh prtabs install --at 09:00`.)
+
 This copies prtabs to `~/.local/share/prtabs` and schedules a check every day at that time with launchd. If the Mac is asleep then, the check runs when it wakes.
 
-Each run rewrites `~/.local/share/prtabs/state/report.html`. When the list of PRs that need you changes, you get a banner. It comes from a small notifier app, built from source during install, so it shows the prtabs name and icon. Click the banner to open the report. A new banner replaces the old one, and a quiet day sends none. The first banner asks for permission to notify.
+Each run rewrites `~/.local/share/prtabs/state/report.html`. When the list of PRs that need you changes, you get a banner. It comes from a small notifier app, built from source during install, so it shows the prtabs name and icon. Click the banner to open the report:
+
+![The prtabs report: three PRs that need you, one with maintainers, and the record of merged and closed PRs](docs/report.png)
+
+ A new banner replaces the old one, and a quiet day sends none. The first banner asks for permission to notify.
 
 ```bash
 ./install.sh --at 18:30
 ```
 
-Run it again to change the time or update after a `git pull`. Your config and history are kept. Other options:
+Run it again to change the time or update after a `git pull`. With the extension, `gh prtabs install --at 18:30` does the same. Your config and history are kept. Other options:
 
 - `./install.sh --no-schedule` installs without the daily check.
 - `./install.sh --uninstall` removes the check and the installed files, and leaves your config.
