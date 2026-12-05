@@ -1,0 +1,5 @@
+notifier/build/
+__pycache__/
+*.pyc
+.hallmark/
+.DS_Store

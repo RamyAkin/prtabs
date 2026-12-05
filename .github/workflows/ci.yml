@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest -v
+      - run: python prtabs.py --demo
+      - run: python prtabs.py --demo --html report.html && test -s report.html
+
+  notifier:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: notifier/build.sh build
+      - run: test -x build/prtabs.app/Contents/MacOS/prtabs
+      - run: bash -n install.sh

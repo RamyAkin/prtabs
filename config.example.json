@@ -1,0 +1,6 @@
+{
+  "exclude": [
+    "some-owner/some-repo",
+    "https://github.com/another-owner/another-repo/pull/12"
+  ]
+}
