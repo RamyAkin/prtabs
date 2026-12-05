@@ -79,7 +79,7 @@ Each run rewrites `~/.local/share/prtabs/state/report.html`. When the list of PR
 
 ![The prtabs report: three PRs that need you, one with maintainers, and the record of merged and closed PRs](docs/report.png)
 
- A new banner replaces the old one, and a quiet day sends none. The first banner asks for permission to notify.
+A new banner replaces the old one, and a quiet day sends none. The first banner asks for permission to notify.
 
 ```bash
 ./install.sh --at 18:30
